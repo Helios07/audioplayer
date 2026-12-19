@@ -283,6 +283,8 @@
     .album, .album.is-active { transition: none; }
 }
 .songcontainer .albumwrapper li span.interpret { display: none; }
+.songcontainer h2 { font-size: 1.15rem; margin: 0 0 .4rem; }
+.songcontainer h2 .album-year { font-size: .85em; font-weight: 400; color: var(--color-text-maxcontrast); margin-inline-start: .5em; }
 @media (max-width: 768px) {
     .songcontainer .albumwrapper li span.interpret { display: block; grid-column: 2; grid-row: 2; color: var(--color-text-maxcontrast); font-size: .875rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 }

@@ -159,6 +159,7 @@ class CategoryMapper
             ->addSelect('AB.name')
             ->selectAlias($qb->func()->lower('AB.name'), 'lower')
             ->addSelect('AA.id AS art')
+            ->addSelect('AB.year')
             ->selectAlias($function, 'cid')
             ->from('audioplayer_tracks', 'AT')
             ->leftJoin('AT', 'audioplayer_albums', 'AB', $qb->expr()->eq('AT.album_id', 'AB.id'))
@@ -167,6 +168,7 @@ class CategoryMapper
             ->groupBy('AB.id')
             ->addGroupBy('AA.id')
             ->addGroupBy('AB.name')
+            ->addGroupBy('AB.year')
             ->orderBy($qb->func()->lower('AB.name'), 'ASC');
         if ($categoryId !== null && isset($columnMap[$category])) {
             $qb->andWhere($qb->expr()->eq($columnMap[$category], $qb->createNamedParameter($categoryId)));

@@ -220,6 +220,7 @@ OCA.Audioplayer.Cover = {
             divAlbum.setAttribute('style', 'margin-left: 15px');
             divAlbum.dataset.album = album.id;
             divAlbum.dataset.name = album.name;
+            divAlbum.dataset.year = album.year || '';
             divAlbum.addEventListener('click', OCA.Audioplayer.Cover.handleCoverClicked);
 
             let divPlayImage = document.createElement('div');
@@ -309,7 +310,14 @@ OCA.Audioplayer.Cover = {
         listAlbumWrapper.classList.add('albumwrapper');
         listAlbumWrapper.dataset.album = AlbumId;
         let h2SongHeader = document.createElement('h2');
-        h2SongHeader.innerText = AlbumName;
+        h2SongHeader.textContent = AlbumName;
+        let albumYear = activeAlbum.dataset.year;
+        if (albumYear) {
+            let yearSpan = document.createElement('span');
+            yearSpan.className = 'album-year';
+            yearSpan.textContent = albumYear;
+            h2SongHeader.appendChild(yearSpan);
+        }
 
         let myCover = window.getComputedStyle(document.querySelector('.album.is-active .albumcover'), null).getPropertyValue('background-image');
         let addCss, addDescr, divSongList;
